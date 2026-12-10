@@ -1,0 +1,7 @@
+# A query que eu usei no Splunk
+
+Foi essa aqui, filtrando os eventos de 2026-11-24 do usuário `vboxuser`
+com integridade High:
+
+```spl
+source="LOGS_reduzido.xml" host="nobara-pc" sourcetype=LogWindows "2026-11-24" id=1 user="W10\\vboxuser" integrity=High
