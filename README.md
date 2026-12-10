@@ -27,7 +27,7 @@ Ataque de força bruta com Hydra/Medusa (Kali) contra RDP/SMB de uma VM Windows,
 **Ferramentas:** Kali Linux, Hydra/Medusa, Splunk Free, Windows Event Logs, [MITRE ATT&CK](https://attack.mitre.org/)
 
 **Estrutura:**
-- [documentação](./projeto-2/documentacao): relatório do ataque, logs gerados e lógica de detecção
+- [documentação](./projeto-2/documentacao-P2): relatório do ataque, logs gerados e lógica de detecção
 - [capturas de tela](./projeto-2/capturas-de-tela): ataque em execução e detecção no Splunk
 - [consultas](./projeto-2/consultas): consultas SPL comentadas
 - [logs](./projeto-2/logs): amostras dos logs coletados
