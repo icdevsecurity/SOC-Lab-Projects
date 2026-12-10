@@ -1,1 +1,33 @@
+Projeto 2 — Detecção de Força Bruta (SMB/IPC$)
 
+O que eu fiz
+
+Simulei um ataque de força bruta contra SMB/IPC$ numa VM Windows 10 (`W10`) e analisei os logs no Splunk pra tentar identificar o ataque. A ideia era ver se eu conseguia detectar brute force olhando os logs de processo do Sysmon (Event ID 1) e depois correlacionar com os eventos de login do Windows (4625 → 4624).
+
+O que eu vi nos logs
+
+Olhando os eventos do usuário `W10\vboxuser`, achei essa sequência:
+
+1. O usuário abriu o **PowerShell** (pid 10328) a partir do `explorer.exe`.
+2. Dentro do PowerShell, rodou `whoami` e `hostname` algumas vezes (achei que era só reconhecimento mesmo).
+3. Depois apareceu um `cmd.exe` (pid 16216) com um comando grande que criava um arquivo `passwords.txt` no `Temp` do usuário e fazia um loop `FOR /F` chamando `net use`.
+4. Aí vieram **5 execuções de `net.exe`** tentando senhas diferentes contra `\\W10\IPC$`, com o usuário `W10\vboxuser`.
+
+As senhas tentadas foram:
+
+- `Password1`
+- `1q2w3e4r`
+- `Password!`
+- `Spring2022`
+- `ChangeMe!`
+
+O comando que rodou
+
+```cmd
+cmd.exe /c echo Password1> passwords.txt
+ & echo 1q2w3e4r>> passwords.txt
+ & echo Password!>> passwords.txt
+ & echo Spring2022>> passwords.txt
+ & echo ChangeMe!>> passwords.txt
+ & @FOR /F "delims=" %%p in (passwords.txt) DO @net use %%logonserver%%\IPC$ /user:"%%userdomain%%\%%username%%" "%%p"
+ & @net use /delete %%logonserver%%\IPC$ > NUL
