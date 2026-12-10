@@ -29,7 +29,7 @@ Ataque de força bruta com Hydra/Medusa (Kali) contra RDP/SMB de uma VM Windows,
 **Estrutura:**
 - [documentação](./projeto-2/documentacao-P2): relatório do ataque, logs gerados e lógica de detecção
 - [capturas de tela](./projeto-2/capturas-de-tela): ataque em execução e detecção no Splunk
-- [consultas](./projeto-2/consultas-P2): consultas SPL comentadas
+- [consultas](./projeto-2/consulta-P2): consultas SPL comentadas
 - [logs](./projeto-2/logs): amostras dos logs coletados
 
 **O que este projeto demonstra:**
